@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    --primary: 152 70% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 80% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 10% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 152 60% 90%;
+    --accent-foreground: 152 60% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 10% 88%;
+    --input: 220 10% 88%;
+    --ring: 152 70% 40%;
+
+    --radius: 0.75rem;
+
+    --glass-bg: 0 0% 100% / 0.6;
+    --glass-border: 220 15% 15% / 0.08;
+    --glow-green: 152 70% 40%;
+    --glow-blue: 200 80% 45%;
+
+    --sidebar-background: 0 0% 96%;
+    --sidebar-foreground: 220 15% 15%;
+    --sidebar-primary: 152 70% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 92%;
+    --sidebar-accent-foreground: 220 15% 15%;
+    --sidebar-border: 220 10% 88%;
+    --sidebar-ring: 152 70% 40%;
+  }
+
+  .dark {
+    --background: 220 20% 6%;
+    --foreground: 160 20% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 160 20% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 160 20% 92%;
+
+    --primary: 152 70% 45%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 200 80% 50%;
+    --secondary-foreground: 220 20% 6%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 152 60% 35%;
+    --accent-foreground: 160 20% 92%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 152 70% 45%;
+
+    --glass-bg: 220 18% 10% / 0.6;
+    --glass-border: 160 20% 92% / 0.08;
+    --glow-green: 152 70% 45%;
+    --glow-blue: 200 80% 50%;
+
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 160 20% 92%;
+    --sidebar-primary: 152 70% 45%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 160 20% 92%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 152 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-white/[0.08] shadow-xl;
+  }
+
+  .glass-strong {
+    @apply bg-card/80 backdrop-blur-2xl border border-white/[0.12] shadow-2xl;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 30px hsl(152 70% 45% / 0.15), 0 0 60px hsl(152 70% 45% / 0.05);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 30px hsl(200 80% 50% / 0.15), 0 0 60px hsl(200 80% 50% / 0.05);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
